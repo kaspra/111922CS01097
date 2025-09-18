@@ -7,4 +7,13 @@ export interface ShortenedURL {
   createdAt: Date;
   expiryDate: Date;
   clickCount: number;
+  clicks?: ClickData[];
+}
+
+export interface ClickData {
+  id: string;
+  timestamp: Date;
+  sourceReferrer: string;
+  location: string;
+  userAgent: string;
 }
