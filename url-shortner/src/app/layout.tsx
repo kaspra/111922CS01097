@@ -1,22 +1,36 @@
-import type { Metadata } from "next";
-import "./globals.css";
+"use client";
+
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
+import { Container, Box } from "@mui/material";
 import Navbar from "@/components/globals/Navbar";
 
-export const metadata: Metadata = {
-  title: "URL Shortener",
-  description: "A simple URL shortener application",
-};
+const theme = createTheme({
+  palette: {
+    primary: {
+      main: "#1976d2",
+    },
+    secondary: {
+      main: "#dc004e",
+    },
+  },
+});
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
       <body>
-        <Navbar />
-        {children}
+        <ThemeProvider theme={theme}>
+          <CssBaseline />
+          <Navbar />
+          <Container maxWidth="lg">
+            <Box sx={{ mt: 4, mb: 4 }}>{children}</Box>
+          </Container>
+        </ThemeProvider>
       </body>
     </html>
   );
