@@ -55,9 +55,6 @@ const UrlTable: React.FC<Props> = ({ filteredUrls, showDetails, copyToClipboard,
                 />
               </TableCell>
               <TableCell align="center">
-                <Typography variant="body2">{url.createdAt.toLocaleDateString()}</Typography>
-              </TableCell>
-              <TableCell align="center">
                 <Chip
                   label={isExpired(url.expiryDate) ? "Expired" : "Active"}
                   color={isExpired(url.expiryDate) ? "error" : "success"}

@@ -16,7 +16,7 @@ const isExpired = (d: Date) => new Date() > d;
 
 export default function UrlList({ urls, onDelete }: UrlListProps) {
   const copyToClipboard = (code: string) => {
-    navigator.clipboard.writeText(`${process.env.API}/${code}`);
+    navigator.clipboard.writeText(`localhost:3000/${code}`);
   };
 
   if (!urls.length) return null;
@@ -31,7 +31,7 @@ export default function UrlList({ urls, onDelete }: UrlListProps) {
               <ListItem sx={{ display: 'block', py: 2, bgcolor: isExpired(url.expiryDate) ? 'rgba(255,0,0,0.05)' : 'transparent' }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                   <Typography variant="h6" color="primary">
-                    {process.env.API}/{url.shortCode}
+                  localhost:3000/{url.shortCode}
                   </Typography>
                   <Box>
                     <Tooltip title="Copy"><IconButton onClick={() => copyToClipboard(url.shortCode)}><ContentCopy/></IconButton></Tooltip>
@@ -45,13 +45,6 @@ export default function UrlList({ urls, onDelete }: UrlListProps) {
                 </Typography>
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
                   <Chip label={`Clicks: ${url.clickCount}`} size="small" color="info" />
-                  <Chip label={`Created: ${url.createdAt.toLocaleDateString()}`} size="small" variant="outlined" />
-                  <Chip
-                    label={`Expires: ${url.expiryDate.toLocaleDateString()}`}
-                    size="small"
-                    color={isExpired(url.expiryDate) ? 'error' : 'success'}
-                    variant="outlined"
-                  />
                   {url.customShortCode && <Chip label="Custom Code" size="small" color="secondary" variant="outlined" />}
                 </Box>
               </ListItem>

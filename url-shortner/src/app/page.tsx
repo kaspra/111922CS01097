@@ -1,10 +1,11 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Box, Typography } from "@mui/material";
 import UrlForm from "./_components/UrlForm";
 import UrlList from "./_components/UrlList";
 import DeleteDialog from "./_components/DeleteDialog";
 import { ShortenedURL } from "@/lib/types";
+import { getAllUrls, saveUrl, deleteUrl } from '@/lib/urlStorage';
 
 export default function URLShortenerPage() {
   const [urls, setUrls] = useState<ShortenedURL[]>([]);
@@ -13,10 +14,20 @@ export default function URLShortenerPage() {
     url: ShortenedURL | null;
   }>({ open: false, url: null });
 
-  const addUrl = (u: ShortenedURL) => setUrls((prev) => [u, ...prev]);
+  useEffect(() => {
+    const storedUrls = getAllUrls();
+    setUrls(storedUrls);
+  }, []);
+
+  const addUrl = (u: ShortenedURL) => {
+    saveUrl(u);
+    setUrls((prev) => [u, ...prev]);
+  };
+
   const handleDeleteRequest = (url: ShortenedURL) =>
     setDeleteDialog({ open: true, url });
   const confirmDelete = () => {
+    deleteUrl(deleteDialog.url?.id);
     setUrls((prev) => prev.filter((u) => u.id !== deleteDialog.url?.id));
     setDeleteDialog({ open: false, url: null });
   };
